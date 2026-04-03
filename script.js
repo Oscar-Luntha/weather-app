@@ -15,6 +15,20 @@ const getCountryCode = async (countryName) => {
     return country ? country.iso2 : null;
 };
 
+const getCitiesByCountry = async (countryCode) => {
+    const response = await fetch(`https://api.countrystatecity.in/v1/countries/${countryCode}/cities`, {
+        headers: { 'X-CSCAPI-KEY': cityAPIKEY }
+    });
+
+    if (response.ok) {
+        const cities = await response.json();
+        console.log(`Found ${cities.length} cities!`);
+        return cities;
+    }
+    return [];
+};
+
+
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const locationInput = document.querySelector("#location").value.trim();
